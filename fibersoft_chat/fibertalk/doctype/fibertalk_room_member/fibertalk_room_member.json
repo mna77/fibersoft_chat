@@ -1,0 +1,129 @@
+{
+ "actions": [],
+ "creation": "2026-12-08 20:00:00.000000",
+ "custom": 0,
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "user",
+  "member_role",
+  "joined_at",
+  "last_read_at",
+  "last_delivered_at",
+  "muted_until",
+  "pinned",
+  "pinned_at",
+  "archived",
+  "cleared_at",
+  "hidden",
+  "mark_unread",
+  "left_at",
+  "labels"
+ ],
+ "fields": [
+  {
+   "fieldname": "user",
+   "fieldtype": "Link",
+   "idx": 1,
+   "in_list_view": 1,
+   "label": "User",
+   "options": "User",
+   "reqd": 1
+  },
+  {
+   "default": "Member",
+   "fieldname": "member_role",
+   "fieldtype": "Select",
+   "idx": 2,
+   "in_list_view": 1,
+   "label": "Role",
+   "options": "Member\nAdmin"
+  },
+  {
+   "fieldname": "joined_at",
+   "fieldtype": "Datetime",
+   "idx": 3,
+   "in_list_view": 1,
+   "label": "Joined At"
+  },
+  {
+   "fieldname": "last_read_at",
+   "fieldtype": "Datetime",
+   "idx": 4,
+   "label": "Last Read At"
+  },
+  {
+   "fieldname": "last_delivered_at",
+   "fieldtype": "Datetime",
+   "idx": 5,
+   "label": "Last Delivered At"
+  },
+  {
+   "fieldname": "muted_until",
+   "fieldtype": "Datetime",
+   "idx": 6,
+   "label": "Muted Until"
+  },
+  {
+   "fieldname": "pinned",
+   "fieldtype": "Check",
+   "idx": 7,
+   "label": "Pinned"
+  },
+  {
+   "fieldname": "pinned_at",
+   "fieldtype": "Datetime",
+   "idx": 8,
+   "label": "Pinned At"
+  },
+  {
+   "fieldname": "archived",
+   "fieldtype": "Check",
+   "idx": 9,
+   "label": "Archived"
+  },
+  {
+   "fieldname": "cleared_at",
+   "fieldtype": "Datetime",
+   "idx": 10,
+   "label": "Cleared At"
+  },
+  {
+   "fieldname": "hidden",
+   "fieldtype": "Check",
+   "idx": 11,
+   "label": "Chat deleted"
+  },
+  {
+   "fieldname": "mark_unread",
+   "fieldtype": "Check",
+   "idx": 12,
+   "label": "Mark Unread"
+  },
+  {
+   "fieldname": "left_at",
+   "fieldtype": "Datetime",
+   "idx": 13,
+   "label": "Left At"
+  },
+  {
+   "fieldname": "labels",
+   "fieldtype": "Small Text",
+   "idx": 14,
+   "label": "Labels"
+  }
+ ],
+ "istable": 1,
+ "links": [],
+ "modified": "2026-12-08 20:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "FiberTalk",
+ "name": "FiberTalk Room Member",
+ "owner": "Administrator",
+ "permissions": [],
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}

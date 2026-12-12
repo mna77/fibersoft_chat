@@ -1,0 +1,288 @@
+{
+ "actions": [],
+ "autoname": "hash",
+ "creation": "2026-12-08 20:00:00.000000",
+ "custom": 0,
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "room",
+  "sender",
+  "message_type",
+  "content",
+  "client_id",
+  "cb1",
+  "reply_to",
+  "forwarded",
+  "edited_at",
+  "is_deleted",
+  "expires_at",
+  "s_f",
+  "file_url",
+  "file_name",
+  "file_size",
+  "mime",
+  "cb2",
+  "duration",
+  "width",
+  "height",
+  "waveform",
+  "s_d",
+  "ref_doctype",
+  "ref_name",
+  "ref_title",
+  "s_x",
+  "reactions",
+  "starred_by",
+  "hidden_for",
+  "mentions",
+  "played_by",
+  "poll"
+ ],
+ "fields": [
+  {
+   "fieldname": "room",
+   "fieldtype": "Link",
+   "idx": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Room",
+   "options": "FiberTalk Room",
+   "reqd": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "sender",
+   "fieldtype": "Link",
+   "idx": 2,
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Sender",
+   "options": "User"
+  },
+  {
+   "default": "Text",
+   "fieldname": "message_type",
+   "fieldtype": "Select",
+   "idx": 3,
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Message Type",
+   "options": "Text\nImage\nVideo\nAudio\nVoice\nFile\nDocument\nPoll\nSystem"
+  },
+  {
+   "fieldname": "content",
+   "fieldtype": "Long Text",
+   "idx": 4,
+   "label": "Content"
+  },
+  {
+   "fieldname": "client_id",
+   "fieldtype": "Data",
+   "idx": 5,
+   "label": "Client Id",
+   "search_index": 1
+  },
+  {
+   "fieldname": "cb1",
+   "fieldtype": "Column Break",
+   "idx": 6
+  },
+  {
+   "fieldname": "reply_to",
+   "fieldtype": "Link",
+   "idx": 7,
+   "label": "Reply To",
+   "options": "FiberTalk Message"
+  },
+  {
+   "fieldname": "forwarded",
+   "fieldtype": "Check",
+   "idx": 8,
+   "label": "Forwarded"
+  },
+  {
+   "fieldname": "edited_at",
+   "fieldtype": "Datetime",
+   "idx": 9,
+   "label": "Edited At"
+  },
+  {
+   "fieldname": "is_deleted",
+   "fieldtype": "Check",
+   "idx": 10,
+   "label": "Deleted for everyone"
+  },
+  {
+   "fieldname": "expires_at",
+   "fieldtype": "Datetime",
+   "idx": 11,
+   "label": "Expires At",
+   "search_index": 1
+  },
+  {
+   "fieldname": "s_f",
+   "fieldtype": "Section Break",
+   "idx": 12,
+   "label": "Attachment"
+  },
+  {
+   "fieldname": "file_url",
+   "fieldtype": "Small Text",
+   "idx": 13,
+   "label": "File Url"
+  },
+  {
+   "fieldname": "file_name",
+   "fieldtype": "Data",
+   "idx": 14,
+   "label": "File Name"
+  },
+  {
+   "fieldname": "file_size",
+   "fieldtype": "Int",
+   "idx": 15,
+   "label": "File Size"
+  },
+  {
+   "fieldname": "mime",
+   "fieldtype": "Data",
+   "idx": 16,
+   "label": "Mime"
+  },
+  {
+   "fieldname": "cb2",
+   "fieldtype": "Column Break",
+   "idx": 17
+  },
+  {
+   "fieldname": "duration",
+   "fieldtype": "Float",
+   "idx": 18,
+   "label": "Duration"
+  },
+  {
+   "fieldname": "width",
+   "fieldtype": "Int",
+   "idx": 19,
+   "label": "Width"
+  },
+  {
+   "fieldname": "height",
+   "fieldtype": "Int",
+   "idx": 20,
+   "label": "Height"
+  },
+  {
+   "fieldname": "waveform",
+   "fieldtype": "Small Text",
+   "idx": 21,
+   "label": "Waveform"
+  },
+  {
+   "fieldname": "s_d",
+   "fieldtype": "Section Break",
+   "idx": 22,
+   "label": "Document"
+  },
+  {
+   "fieldname": "ref_doctype",
+   "fieldtype": "Link",
+   "idx": 23,
+   "label": "Ref Doctype",
+   "options": "DocType"
+  },
+  {
+   "fieldname": "ref_name",
+   "fieldtype": "Dynamic Link",
+   "idx": 24,
+   "label": "Ref Name",
+   "options": "ref_doctype"
+  },
+  {
+   "fieldname": "ref_title",
+   "fieldtype": "Data",
+   "idx": 25,
+   "label": "Ref Title"
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "s_x",
+   "fieldtype": "Section Break",
+   "idx": 26,
+   "label": "State"
+  },
+  {
+   "fieldname": "reactions",
+   "fieldtype": "Long Text",
+   "idx": 27,
+   "label": "Reactions"
+  },
+  {
+   "fieldname": "starred_by",
+   "fieldtype": "Small Text",
+   "idx": 28,
+   "label": "Starred By"
+  },
+  {
+   "fieldname": "hidden_for",
+   "fieldtype": "Small Text",
+   "idx": 29,
+   "label": "Hidden For"
+  },
+  {
+   "fieldname": "mentions",
+   "fieldtype": "Small Text",
+   "idx": 30,
+   "label": "Mentions"
+  },
+  {
+   "fieldname": "played_by",
+   "fieldtype": "Small Text",
+   "idx": 31,
+   "label": "Played By"
+  },
+  {
+   "fieldname": "poll",
+   "fieldtype": "Long Text",
+   "idx": 32,
+   "label": "Poll"
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-08 20:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "FiberTalk",
+ "name": "FiberTalk Message",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "export": 1,
+   "print": 0,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 0,
+   "write": 1
+  },
+  {
+   "create": 0,
+   "delete": 0,
+   "export": 0,
+   "print": 0,
+   "read": 1,
+   "report": 0,
+   "role": "All",
+   "share": 0,
+   "write": 0
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "content",
+ "track_changes": 0
+}

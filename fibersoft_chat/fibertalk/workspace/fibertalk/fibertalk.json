@@ -1,0 +1,114 @@
+{
+ "doctype": "Workspace",
+ "name": "FiberTalk",
+ "label": "FiberTalk",
+ "title": "FiberTalk",
+ "module": "FiberTalk",
+ "public": 1,
+ "is_hidden": 0,
+ "icon": "chat",
+ "indicator_color": "",
+ "sequence_id": 31,
+ "for_user": "",
+ "parent_page": "",
+ "restrict_to_domain": "",
+ "hide_custom": 0,
+ "owner": "Administrator",
+ "modified_by": "Administrator",
+ "creation": "2026-12-08 15:00:00.000000",
+ "modified": "2026-12-08 20:00:00.000000",
+ "idx": 0,
+ "docstatus": 0,
+ "charts": [],
+ "number_cards": [],
+ "quick_lists": [],
+ "custom_blocks": [],
+ "roles": [],
+ "shortcuts": [
+  {
+   "label": "Open FiberTalk",
+   "type": "Page",
+   "link_to": "fibertalk-chat",
+   "color": "Green",
+   "doc_view": ""
+  },
+  {
+   "label": "FiberTalk Settings",
+   "type": "DocType",
+   "link_to": "FiberTalk Settings",
+   "color": "Grey",
+   "doc_view": ""
+  },
+  {
+   "label": "Groups & chats",
+   "type": "DocType",
+   "link_to": "FiberTalk Room",
+   "color": "Blue",
+   "doc_view": "List",
+   "stats_filter": "[]"
+  }
+ ],
+ "links": [
+  {
+   "type": "Card Break",
+   "label": "FiberTalk",
+   "hidden": 0,
+   "is_query_report": 0,
+   "link_count": 2,
+   "onboard": 0
+  },
+  {
+   "type": "Link",
+   "label": "FiberTalk Room",
+   "link_type": "DocType",
+   "link_to": "FiberTalk Room",
+   "hidden": 0,
+   "is_query_report": 0,
+   "link_count": 0,
+   "onboard": 0,
+   "dependencies": ""
+  },
+  {
+   "type": "Link",
+   "label": "FiberTalk Message",
+   "link_type": "DocType",
+   "link_to": "FiberTalk Message",
+   "hidden": 0,
+   "is_query_report": 0,
+   "link_count": 0,
+   "onboard": 0,
+   "dependencies": ""
+  },
+  {
+   "type": "Card Break",
+   "label": "Setup",
+   "hidden": 0,
+   "is_query_report": 0,
+   "link_count": 2,
+   "onboard": 0
+  },
+  {
+   "type": "Link",
+   "label": "FiberTalk Settings",
+   "link_type": "DocType",
+   "link_to": "FiberTalk Settings",
+   "hidden": 0,
+   "is_query_report": 0,
+   "link_count": 0,
+   "onboard": 0,
+   "dependencies": ""
+  },
+  {
+   "type": "Link",
+   "label": "FiberTalk Profile",
+   "link_type": "DocType",
+   "link_to": "FiberTalk Profile",
+   "hidden": 0,
+   "is_query_report": 0,
+   "link_count": 0,
+   "onboard": 0,
+   "dependencies": ""
+  }
+ ],
+ "content": "[{\"id\": \"h1\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Chat</b></span>\", \"col\": 12}}, {\"id\": \"s0\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Open FiberTalk\", \"col\": 4}}, {\"id\": \"s1\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"FiberTalk Settings\", \"col\": 4}}, {\"id\": \"s2\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Groups & chats\", \"col\": 4}}, {\"id\": \"sp\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"c1\", \"type\": \"card\", \"data\": {\"card_name\": \"Chat\", \"col\": 4}}, {\"id\": \"c2\", \"type\": \"card\", \"data\": {\"card_name\": \"Setup\", \"col\": 4}}]"
+}

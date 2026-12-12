@@ -1,0 +1,208 @@
+{
+ "actions": [],
+ "autoname": "hash",
+ "creation": "2026-12-08 20:00:00.000000",
+ "custom": 0,
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "room_type",
+  "room_name",
+  "image",
+  "description",
+  "cb1",
+  "announcement",
+  "is_channel",
+  "reference_doctype",
+  "reference_name",
+  "disappearing",
+  "direct_key",
+  "created_by",
+  "s_m",
+  "members",
+  "s_l",
+  "last_message",
+  "last_message_at",
+  "last_message_id",
+  "pinned_messages"
+ ],
+ "fields": [
+  {
+   "default": "Direct",
+   "fieldname": "room_type",
+   "fieldtype": "Select",
+   "idx": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Room Type",
+   "options": "Direct\nGroup",
+   "reqd": 1
+  },
+  {
+   "fieldname": "room_name",
+   "fieldtype": "Data",
+   "idx": 2,
+   "in_list_view": 1,
+   "label": "Name"
+  },
+  {
+   "fieldname": "image",
+   "fieldtype": "Attach Image",
+   "idx": 3,
+   "label": "Image"
+  },
+  {
+   "fieldname": "description",
+   "fieldtype": "Small Text",
+   "idx": 4,
+   "label": "Description"
+  },
+  {
+   "fieldname": "cb1",
+   "fieldtype": "Column Break",
+   "idx": 5
+  },
+  {
+   "fieldname": "announcement",
+   "fieldtype": "Check",
+   "idx": 6,
+   "label": "Only admins can send messages"
+  },
+  {
+   "default": "0",
+   "description": "Anyone who can use FiberTalk can find and join this group",
+   "fieldname": "is_channel",
+   "fieldtype": "Check",
+   "label": "Public Channel"
+  },
+  {
+   "fieldname": "reference_doctype",
+   "fieldtype": "Link",
+   "label": "Linked Document Type",
+   "options": "DocType",
+   "read_only": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "reference_name",
+   "fieldtype": "Dynamic Link",
+   "label": "Linked Document",
+   "options": "reference_doctype",
+   "read_only": 1,
+   "search_index": 1
+  },
+  {
+   "default": "Off",
+   "fieldname": "disappearing",
+   "fieldtype": "Select",
+   "idx": 7,
+   "label": "Disappearing",
+   "options": "Off\n24 hours\n7 days\n90 days"
+  },
+  {
+   "fieldname": "direct_key",
+   "fieldtype": "Data",
+   "idx": 8,
+   "label": "Direct Key",
+   "read_only": 1,
+   "search_index": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "created_by",
+   "fieldtype": "Link",
+   "idx": 9,
+   "label": "Created By",
+   "options": "User",
+   "read_only": 1
+  },
+  {
+   "fieldname": "s_m",
+   "fieldtype": "Section Break",
+   "idx": 10,
+   "label": "Members"
+  },
+  {
+   "fieldname": "members",
+   "fieldtype": "Table",
+   "idx": 11,
+   "label": "Members",
+   "options": "FiberTalk Room Member"
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "s_l",
+   "fieldtype": "Section Break",
+   "idx": 12,
+   "label": "Last message"
+  },
+  {
+   "fieldname": "last_message",
+   "fieldtype": "Small Text",
+   "idx": 13,
+   "label": "Last Message",
+   "read_only": 1
+  },
+  {
+   "fieldname": "last_message_at",
+   "fieldtype": "Datetime",
+   "idx": 14,
+   "in_list_view": 1,
+   "label": "Last Message At",
+   "read_only": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "last_message_id",
+   "fieldtype": "Data",
+   "idx": 15,
+   "label": "Last Message Id",
+   "read_only": 1
+  },
+  {
+   "fieldname": "pinned_messages",
+   "fieldtype": "Small Text",
+   "idx": 16,
+   "label": "Pinned Messages",
+   "read_only": 1
+  }
+ ],
+ "image_field": "image",
+ "links": [],
+ "modified": "2026-12-12 10:49:33.510147",
+ "modified_by": "Administrator",
+ "module": "FiberTalk",
+ "name": "FiberTalk Room",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "export": 1,
+   "print": 0,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 0,
+   "write": 1
+  },
+  {
+   "create": 0,
+   "delete": 0,
+   "export": 0,
+   "print": 0,
+   "read": 1,
+   "report": 0,
+   "role": "All",
+   "share": 0,
+   "write": 0
+  }
+ ],
+ "row_format": "Dynamic",
+ "show_title_field_in_link": 1,
+ "sort_field": "last_message_at",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "room_name",
+ "track_changes": 0
+}

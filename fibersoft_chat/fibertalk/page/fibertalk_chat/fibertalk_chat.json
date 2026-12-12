@@ -1,0 +1,20 @@
+{
+ "content": null,
+ "creation": "2026-12-08 15:00:00.000000",
+ "docstatus": 0,
+ "doctype": "Page",
+ "icon": "message-circle",
+ "idx": 0,
+ "modified": "2026-12-08 20:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "FiberTalk",
+ "name": "fibertalk-chat",
+ "owner": "Administrator",
+ "page_name": "fibertalk-chat",
+ "roles": [],
+ "script": null,
+ "standard": "Yes",
+ "style": null,
+ "system_page": 0,
+ "title": "FiberTalk"
+}

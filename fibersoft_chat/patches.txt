@@ -1,0 +1,7 @@
+[pre_model_sync]
+fibersoft_chat.patches.v4_fibertalk_namespace
+fibersoft_chat.patches.v4_2_fibertalk_from_fiberchat
+
+[post_model_sync]
+fibersoft_chat.patches.v4_v16_look
+fibersoft_chat.patches.v4_2_layout_defaults

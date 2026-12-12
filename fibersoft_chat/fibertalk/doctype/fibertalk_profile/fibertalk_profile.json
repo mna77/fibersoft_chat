@@ -1,0 +1,221 @@
+{
+ "actions": [],
+ "autoname": "field:user",
+ "creation": "2026-12-08 20:00:00.000000",
+ "custom": 0,
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "user",
+  "about",
+  "cb1",
+  "show_last_seen",
+  "send_read_receipts",
+  "enter_to_send",
+  "sound",
+  "desktop_notify",
+  "wallpaper",
+  "last_seen",
+  "blocked",
+  "s_p",
+  "status",
+  "status_emoji",
+  "status_text",
+  "status_until",
+  "theme",
+  "cb2",
+  "density",
+  "font_size",
+  "font_family",
+  "bubble",
+  "prefs",
+  "snippets"
+ ],
+ "fields": [
+  {
+   "fieldname": "user",
+   "fieldtype": "Link",
+   "idx": 1,
+   "in_list_view": 1,
+   "label": "User",
+   "options": "User",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "default": "Available",
+   "fieldname": "about",
+   "fieldtype": "Data",
+   "idx": 2,
+   "in_list_view": 1,
+   "label": "About"
+  },
+  {
+   "fieldname": "cb1",
+   "fieldtype": "Column Break",
+   "idx": 3
+  },
+  {
+   "default": "1",
+   "fieldname": "show_last_seen",
+   "fieldtype": "Check",
+   "idx": 4,
+   "label": "Show Last Seen"
+  },
+  {
+   "default": "1",
+   "fieldname": "send_read_receipts",
+   "fieldtype": "Check",
+   "idx": 5,
+   "label": "Send Read Receipts"
+  },
+  {
+   "default": "1",
+   "fieldname": "enter_to_send",
+   "fieldtype": "Check",
+   "idx": 6,
+   "label": "Enter To Send"
+  },
+  {
+   "default": "1",
+   "fieldname": "sound",
+   "fieldtype": "Check",
+   "idx": 7,
+   "label": "Sound"
+  },
+  {
+   "default": "1",
+   "fieldname": "desktop_notify",
+   "fieldtype": "Check",
+   "idx": 8,
+   "label": "Desktop Notify"
+  },
+  {
+   "default": "aurora",
+   "fieldname": "wallpaper",
+   "fieldtype": "Data",
+   "idx": 9,
+   "label": "Wallpaper"
+  },
+  {
+   "fieldname": "last_seen",
+   "fieldtype": "Datetime",
+   "idx": 10,
+   "label": "Last Seen",
+   "read_only": 1
+  },
+  {
+   "fieldname": "blocked",
+   "fieldtype": "Small Text",
+   "idx": 11,
+   "label": "Blocked users"
+  },
+  {
+   "fieldname": "s_p",
+   "fieldtype": "Section Break",
+   "idx": 12,
+   "label": "Appearance"
+  },
+  {
+   "default": "Available",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "idx": 13,
+   "label": "Status",
+   "options": "Available\nBusy\nAway\nIn a meeting\nOn leave"
+  },
+  {
+   "fieldname": "status_emoji",
+   "fieldtype": "Data",
+   "idx": 14,
+   "label": "Status Emoji"
+  },
+  {
+   "fieldname": "status_text",
+   "fieldtype": "Data",
+   "idx": 15,
+   "label": "Status Text"
+  },
+  {
+   "fieldname": "status_until",
+   "fieldtype": "Datetime",
+   "idx": 16,
+   "label": "Status Until"
+  },
+  {
+   "description": "Empty = company default",
+   "fieldname": "theme",
+   "fieldtype": "Data",
+   "idx": 17,
+   "label": "Theme"
+  },
+  {
+   "fieldname": "cb2",
+   "fieldtype": "Column Break",
+   "idx": 18
+  },
+  {
+   "fieldname": "density",
+   "fieldtype": "Select",
+   "idx": 19,
+   "label": "Density",
+   "options": "\nComfortable\nCompact"
+  },
+  {
+   "description": "xs, s, m, l, xl; empty = company default",
+   "fieldname": "font_size",
+   "fieldtype": "Data",
+   "idx": 20,
+   "label": "Font Size"
+  },
+  {
+   "description": "Empty = company default",
+   "fieldname": "font_family",
+   "fieldtype": "Data",
+   "idx": 21,
+   "label": "Font Family"
+  },
+  {
+   "description": "Empty = company default",
+   "fieldname": "bubble",
+   "fieldtype": "Data",
+   "idx": 22,
+   "label": "Bubble"
+  },
+  {
+   "fieldname": "prefs",
+   "fieldtype": "Long Text",
+   "idx": 23,
+   "label": "More preferences (JSON)"
+  },
+  {
+   "fieldname": "snippets",
+   "fieldtype": "Long Text",
+   "idx": 24,
+   "label": "Quick replies"
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-12 13:01:49.000000",
+ "modified_by": "Administrator",
+ "module": "FiberTalk",
+ "name": "FiberTalk Profile",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "export": 1,
+   "print": 0,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 0,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}

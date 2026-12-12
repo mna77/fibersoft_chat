@@ -1,0 +1,861 @@
+{
+ "actions": [],
+ "creation": "2026-12-08 20:00:00.000000",
+ "custom": 0,
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "t_access",
+  "enabled",
+  "access_mode",
+  "allowed_roles",
+  "hidden_roles",
+  "cb1",
+  "allowed_users",
+  "blocked_users",
+  "group_creator_roles",
+  "s_dir",
+  "hide_administrator",
+  "cb_dir",
+  "hidden_users",
+  "t_brand",
+  "app_title",
+  "brand_logo",
+  "launcher",
+  "launcher_icon",
+  "cb_b",
+  "accent",
+  "accent_custom",
+  "default_theme",
+  "default_font",
+  "default_font_size",
+  "default_bubble",
+  "t_window",
+  "s_win",
+  "window_mode",
+  "window_size",
+  "mobile_open",
+  "cb_win1",
+  "allow_move_window",
+  "allow_resize_window",
+  "allow_user_window",
+  "cb_win2",
+  "reopen_last_chat",
+  "close_on_outside",
+  "close_on_esc",
+  "open_shortcut",
+  "s_layout",
+  "default_density",
+  "default_rail_labels",
+  "cb_lay1",
+  "show_previews",
+  "show_list_avatars",
+  "cb_lay2",
+  "show_online_dots",
+  "show_typing",
+  "s_menu",
+  "show_mentions_tab",
+  "show_starred_tab",
+  "cb_menu1",
+  "show_scheduled_tab",
+  "show_archived_tab",
+  "cb_menu2",
+  "show_insights_tab",
+  "allow_user_menu",
+  "s_place",
+  "fab_position",
+  "fab_size",
+  "fab_style",
+  "cb_place1",
+  "fab_offset_x",
+  "fab_offset_y",
+  "avoid_overlap",
+  "cb_place2",
+  "show_on_mobile",
+  "mobile_breakpoint",
+  "hide_on_routes",
+  "s_fx",
+  "allow_drag_launcher",
+  "launcher_effect",
+  "show_launcher_badge",
+  "cb_fx1",
+  "fade_idle_launcher",
+  "hide_launcher_on_scroll",
+  "cb_fx2",
+  "user_can_hide_launcher",
+  "t_feat",
+  "allow_voice",
+  "allow_attachments",
+  "allow_documents",
+  "allow_polls",
+  "allow_disappearing",
+  "allow_scheduled",
+  "allow_reminders",
+  "allow_tasks",
+  "allow_export",
+  "allow_broadcast",
+  "allow_mention_all",
+  "allow_custom_status",
+  "allow_channels",
+  "allow_doc_chat",
+  "doc_chat_members",
+  "cb2",
+  "edit_minutes",
+  "delete_minutes",
+  "max_file_mb",
+  "max_group_members",
+  "blocked_extensions",
+  "t_data",
+  "retention_days"
+ ],
+ "fields": [
+  {
+   "fieldname": "t_access",
+   "fieldtype": "Tab Break",
+   "idx": 1,
+   "label": "Access"
+  },
+  {
+   "default": "1",
+   "fieldname": "enabled",
+   "fieldtype": "Check",
+   "idx": 2,
+   "label": "Enable chat"
+  },
+  {
+   "default": "Everyone",
+   "description": "Everyone = every active desk user. Selected roles = only users with one of the roles below.",
+   "fieldname": "access_mode",
+   "fieldtype": "Select",
+   "idx": 3,
+   "label": "Who can use chat",
+   "options": "Everyone\nSelected roles only"
+  },
+  {
+   "depends_on": "eval:doc.access_mode==\"Selected roles only\"",
+   "fieldname": "allowed_roles",
+   "fieldtype": "Table MultiSelect",
+   "idx": 4,
+   "label": "Show chat to these roles",
+   "options": "FiberTalk Allowed Role"
+  },
+  {
+   "description": "Wins over the roles above.",
+   "fieldname": "hidden_roles",
+   "fieldtype": "Table MultiSelect",
+   "idx": 5,
+   "label": "Always hide chat from these roles",
+   "options": "FiberTalk Hidden Role"
+  },
+  {
+   "fieldname": "cb1",
+   "fieldtype": "Column Break",
+   "idx": 6
+  },
+  {
+   "description": "Overrides the role rules.",
+   "fieldname": "allowed_users",
+   "fieldtype": "Table MultiSelect",
+   "idx": 7,
+   "label": "Always show chat to these users",
+   "options": "FiberTalk Allowed User"
+  },
+  {
+   "fieldname": "blocked_users",
+   "fieldtype": "Table MultiSelect",
+   "idx": 8,
+   "label": "Never show chat to these users",
+   "options": "FiberTalk Blocked User"
+  },
+  {
+   "description": "Leave empty to let every chat user create groups.",
+   "fieldname": "group_creator_roles",
+   "fieldtype": "Table MultiSelect",
+   "idx": 9,
+   "label": "Roles that can create groups",
+   "options": "FiberTalk Group Creator Role"
+  },
+  {
+   "fieldname": "s_dir",
+   "fieldtype": "Section Break",
+   "idx": 10,
+   "label": "Directory"
+  },
+  {
+   "default": "1",
+   "description": "Administrator does not appear in contacts, search, new chat, broadcast, group member pickers or @mentions.",
+   "fieldname": "hide_administrator",
+   "fieldtype": "Check",
+   "idx": 11,
+   "label": "Hide Administrator"
+  },
+  {
+   "fieldname": "cb_dir",
+   "fieldtype": "Column Break",
+   "idx": 12
+  },
+  {
+   "description": "They can still use chat and reply in existing chats, but nobody can find them to start a new one.",
+   "fieldname": "hidden_users",
+   "fieldtype": "Table MultiSelect",
+   "idx": 13,
+   "label": "Also hide these users from the directory",
+   "options": "FiberTalk Allowed User"
+  },
+  {
+   "fieldname": "t_brand",
+   "fieldtype": "Tab Break",
+   "idx": 14,
+   "label": "Branding"
+  },
+  {
+   "default": "FiberTalk",
+   "fieldname": "app_title",
+   "fieldtype": "Data",
+   "idx": 15,
+   "label": "App name"
+  },
+  {
+   "description": "Leave empty to use the Fibersoft ERP logo. A square PNG or SVG works best.",
+   "fieldname": "brand_logo",
+   "fieldtype": "Attach Image",
+   "idx": 16,
+   "label": "Logo"
+  },
+  {
+   "default": "Automatic",
+   "description": "Automatic = navbar icon on version 15; home top bar and dock on version 16.",
+   "fieldname": "launcher",
+   "fieldtype": "Select",
+   "idx": 17,
+   "label": "Where to show the chat launcher",
+   "options": "Automatic\nSidebar or navbar icon\nFloating button\nBoth"
+  },
+  {
+   "default": "Fibersoft logo",
+   "description": "What the navbar / dock button shows.",
+   "fieldname": "launcher_icon",
+   "fieldtype": "Select",
+   "idx": 18,
+   "label": "Launcher icon",
+   "options": "Fibersoft logo\nChat icon"
+  },
+  {
+   "fieldname": "cb_b",
+   "fieldtype": "Column Break",
+   "idx": 19
+  },
+  {
+   "default": "Neutral Ink",
+   "fieldname": "accent",
+   "fieldtype": "Select",
+   "idx": 20,
+   "label": "Accent colour",
+   "options": "Neutral Ink\nFibersoft Navy\nRoyal Indigo\nEmerald\nOcean\nRose\nGraphite\nCustom"
+  },
+  {
+   "depends_on": "eval:doc.accent==\"Custom\"",
+   "fieldname": "accent_custom",
+   "fieldtype": "Color",
+   "idx": 21,
+   "label": "Custom accent"
+  },
+  {
+   "default": "Neutral (v16)",
+   "description": "Each user can pick their own theme in Settings.",
+   "fieldname": "default_theme",
+   "fieldtype": "Select",
+   "idx": 22,
+   "label": "Default theme",
+   "options": "Neutral (v16)\nPearl\nSnow\nSand\nMint\nLavender\nSky\nGraphite (dark)\nMidnight (dark)\nDeep Ocean (dark)\nMatch system"
+  },
+  {
+   "default": "Inter",
+   "fieldname": "default_font",
+   "fieldtype": "Select",
+   "idx": 23,
+   "label": "Default font",
+   "options": "Inter\nPlus Jakarta Sans\nManrope\nDM Sans\nPoppins\nNunito\nRoboto\nOutfit"
+  },
+  {
+   "default": "Medium",
+   "fieldname": "default_font_size",
+   "fieldtype": "Select",
+   "idx": 24,
+   "label": "Default text size",
+   "options": "Extra small\nSmall\nMedium\nLarge\nExtra large"
+  },
+  {
+   "default": "Modern",
+   "fieldname": "default_bubble",
+   "fieldtype": "Select",
+   "idx": 25,
+   "label": "Default message style",
+   "options": "Modern\nSolid\nSoft\nClassic"
+  },
+  {
+   "fieldname": "t_window",
+   "fieldtype": "Tab Break",
+   "label": "Window & Launcher",
+   "idx": 26
+  },
+  {
+   "fieldname": "s_win",
+   "fieldtype": "Section Break",
+   "label": "Chat window",
+   "idx": 27
+  },
+  {
+   "fieldname": "window_mode",
+   "fieldtype": "Select",
+   "label": "Open FiberTalk as",
+   "options": "Floating window\nSide panel\nFull page",
+   "default": "Floating window",
+   "description": "Floating window: a window over the screen. Side panel: full height on the right edge. Full page: opens the FiberTalk page.",
+   "idx": 28
+  },
+  {
+   "default": "Large",
+   "fieldname": "window_size",
+   "fieldtype": "Select",
+   "idx": 29,
+   "label": "Default window size",
+   "options": "Large\nCompact"
+  },
+  {
+   "fieldname": "mobile_open",
+   "fieldtype": "Select",
+   "label": "On mobile phones, open as",
+   "options": "Full-screen window\nFull page",
+   "default": "Full-screen window",
+   "idx": 30
+  },
+  {
+   "fieldname": "cb_win1",
+   "fieldtype": "Column Break",
+   "idx": 31
+  },
+  {
+   "fieldname": "allow_move_window",
+   "fieldtype": "Check",
+   "label": "Users can move the window",
+   "default": "1",
+   "description": "Drag the window by its title bar. The position is remembered for each user.",
+   "idx": 32
+  },
+  {
+   "fieldname": "allow_resize_window",
+   "fieldtype": "Check",
+   "label": "Users can resize the window",
+   "default": "1",
+   "description": "Drag the corner of the window. The size is remembered for each user.",
+   "idx": 33
+  },
+  {
+   "fieldname": "allow_user_window",
+   "fieldtype": "Check",
+   "label": "Users can choose their own window style",
+   "default": "1",
+   "description": "Each user can pick floating window, side panel or full page in their own settings.",
+   "idx": 34
+  },
+  {
+   "fieldname": "cb_win2",
+   "fieldtype": "Column Break",
+   "idx": 35
+  },
+  {
+   "fieldname": "reopen_last_chat",
+   "fieldtype": "Check",
+   "label": "Reopen the last chat",
+   "default": "1",
+   "description": "When off, the window always opens on the chat list.",
+   "idx": 36
+  },
+  {
+   "fieldname": "close_on_outside",
+   "fieldtype": "Check",
+   "label": "Close when clicking outside the window",
+   "default": "0",
+   "idx": 37
+  },
+  {
+   "fieldname": "close_on_esc",
+   "fieldtype": "Check",
+   "label": "Close with the Esc key",
+   "default": "1",
+   "idx": 38
+  },
+  {
+   "fieldname": "open_shortcut",
+   "fieldtype": "Select",
+   "label": "Keyboard shortcut to open and close",
+   "options": "Ctrl + Alt + C\nAlt + C\nOff",
+   "default": "Ctrl + Alt + C",
+   "idx": 39
+  },
+  {
+   "fieldname": "s_layout",
+   "fieldtype": "Section Break",
+   "label": "Layout",
+   "idx": 40
+  },
+  {
+   "fieldname": "default_density",
+   "fieldtype": "Select",
+   "label": "Default message spacing",
+   "options": "Comfortable\nCompact",
+   "default": "Comfortable",
+   "description": "Compact fits more chats and messages on screen. Each user can change it.",
+   "idx": 41
+  },
+  {
+   "fieldname": "default_rail_labels",
+   "fieldtype": "Check",
+   "label": "Show labels under the side menu icons",
+   "default": "1",
+   "description": "Default for everyone; each user can change it.",
+   "idx": 42
+  },
+  {
+   "fieldname": "cb_lay1",
+   "fieldtype": "Column Break",
+   "idx": 43
+  },
+  {
+   "fieldname": "show_previews",
+   "fieldtype": "Check",
+   "label": "Show the last message in the chat list",
+   "default": "1",
+   "description": "Turn off on shared screens: the list then shows only names and times.",
+   "idx": 44
+  },
+  {
+   "fieldname": "show_list_avatars",
+   "fieldtype": "Check",
+   "label": "Show photos in the chat list",
+   "default": "1",
+   "idx": 45
+  },
+  {
+   "fieldname": "cb_lay2",
+   "fieldtype": "Column Break",
+   "idx": 46
+  },
+  {
+   "fieldname": "show_online_dots",
+   "fieldtype": "Check",
+   "label": "Show online dots",
+   "default": "1",
+   "idx": 47
+  },
+  {
+   "fieldname": "show_typing",
+   "fieldtype": "Check",
+   "label": "Show 'typing…'",
+   "default": "1",
+   "idx": 48
+  },
+  {
+   "fieldname": "s_menu",
+   "fieldtype": "Section Break",
+   "label": "Side menu",
+   "description": "Untick an item to remove it from everyone's side menu.",
+   "idx": 49
+  },
+  {
+   "fieldname": "show_mentions_tab",
+   "fieldtype": "Check",
+   "label": "Mentions",
+   "default": "1",
+   "idx": 50
+  },
+  {
+   "fieldname": "show_starred_tab",
+   "fieldtype": "Check",
+   "label": "Starred",
+   "default": "1",
+   "idx": 51
+  },
+  {
+   "fieldname": "cb_menu1",
+   "fieldtype": "Column Break",
+   "idx": 52
+  },
+  {
+   "fieldname": "show_scheduled_tab",
+   "fieldtype": "Check",
+   "label": "Scheduled",
+   "default": "1",
+   "idx": 53
+  },
+  {
+   "fieldname": "show_archived_tab",
+   "fieldtype": "Check",
+   "label": "Archived",
+   "default": "1",
+   "idx": 54
+  },
+  {
+   "fieldname": "cb_menu2",
+   "fieldtype": "Column Break",
+   "idx": 55
+  },
+  {
+   "fieldname": "show_insights_tab",
+   "fieldtype": "Check",
+   "label": "Insights (administrators only)",
+   "default": "1",
+   "idx": 56
+  },
+  {
+   "fieldname": "allow_user_menu",
+   "fieldtype": "Check",
+   "label": "Users can hide items from their own side menu",
+   "default": "1",
+   "idx": 57
+  },
+  {
+   "description": "The floating button is used when Launcher is Floating button / Both, or when no navbar spot is found",
+   "fieldname": "s_place",
+   "fieldtype": "Section Break",
+   "label": "Floating launcher & mobile",
+   "idx": 58
+  },
+  {
+   "default": "Bottom Right",
+   "fieldname": "fab_position",
+   "fieldtype": "Select",
+   "label": "Position",
+   "options": "Bottom Right\nBottom Left\nBottom Center\nTop Right\nTop Left\nMiddle Right\nMiddle Left",
+   "idx": 59
+  },
+  {
+   "default": "Medium",
+   "fieldname": "fab_size",
+   "fieldtype": "Select",
+   "label": "Size",
+   "options": "Small\nMedium\nLarge",
+   "idx": 60
+  },
+  {
+   "default": "Circle",
+   "fieldname": "fab_style",
+   "fieldtype": "Select",
+   "label": "Shape",
+   "options": "Circle\nRounded Square",
+   "idx": 61
+  },
+  {
+   "fieldname": "cb_place1",
+   "fieldtype": "Column Break",
+   "idx": 62
+  },
+  {
+   "default": "22",
+   "fieldname": "fab_offset_x",
+   "fieldtype": "Int",
+   "label": "Distance from Side (px)",
+   "idx": 63
+  },
+  {
+   "default": "22",
+   "fieldname": "fab_offset_y",
+   "fieldtype": "Int",
+   "label": "Distance from Top / Bottom (px)",
+   "idx": 64
+  },
+  {
+   "default": "1",
+   "description": "Stacks above the HelpDesk and Fibersoft AI buttons in the same corner",
+   "fieldname": "avoid_overlap",
+   "fieldtype": "Check",
+   "label": "Move Aside for Other Floating Buttons",
+   "idx": 65
+  },
+  {
+   "fieldname": "cb_place2",
+   "fieldtype": "Column Break",
+   "idx": 66
+  },
+  {
+   "default": "1",
+   "description": "Turn off to hide the launcher (navbar icon or floating button) on phones and small screens",
+   "fieldname": "show_on_mobile",
+   "fieldtype": "Check",
+   "label": "Show FiberTalk on Mobile Phones",
+   "idx": 67
+  },
+  {
+   "default": "768",
+   "fieldname": "mobile_breakpoint",
+   "fieldtype": "Int",
+   "label": "Small Screen Below Width (px)",
+   "idx": 68
+  },
+  {
+   "description": "One per line, as in the address bar, e.g. point-of-sale",
+   "fieldname": "hide_on_routes",
+   "fieldtype": "Small Text",
+   "label": "Hide Launcher on These Screens",
+   "idx": 69
+  },
+  {
+   "fieldname": "s_fx",
+   "fieldtype": "Section Break",
+   "label": "Launcher behaviour",
+   "idx": 70
+  },
+  {
+   "fieldname": "allow_drag_launcher",
+   "fieldtype": "Check",
+   "label": "Users can drag the floating button",
+   "default": "1",
+   "description": "Drop it anywhere; it snaps to the nearest side and stays there for that user.",
+   "idx": 71
+  },
+  {
+   "fieldname": "launcher_effect",
+   "fieldtype": "Select",
+   "label": "Effect when a new message arrives",
+   "options": "Pulse\nBounce\nShake\nGlow\nNone",
+   "default": "Pulse",
+   "idx": 72
+  },
+  {
+   "fieldname": "show_launcher_badge",
+   "fieldtype": "Check",
+   "label": "Show the unread count on the launcher",
+   "default": "1",
+   "idx": 73
+  },
+  {
+   "fieldname": "cb_fx1",
+   "fieldtype": "Column Break",
+   "idx": 74
+  },
+  {
+   "fieldname": "fade_idle_launcher",
+   "fieldtype": "Check",
+   "label": "Fade the floating button when not in use",
+   "default": "0",
+   "idx": 75
+  },
+  {
+   "fieldname": "hide_launcher_on_scroll",
+   "fieldtype": "Check",
+   "label": "Hide the floating button while scrolling down",
+   "default": "0",
+   "idx": 76
+  },
+  {
+   "fieldname": "cb_fx2",
+   "fieldtype": "Column Break",
+   "idx": 77
+  },
+  {
+   "fieldname": "user_can_hide_launcher",
+   "fieldtype": "Check",
+   "label": "Users can hide the launcher on their own devices",
+   "default": "1",
+   "description": "They can still open FiberTalk with the keyboard shortcut or from the apps screen.",
+   "idx": 78
+  },
+  {
+   "fieldname": "t_feat",
+   "fieldtype": "Tab Break",
+   "idx": 79,
+   "label": "Features"
+  },
+  {
+   "default": "1",
+   "fieldname": "allow_voice",
+   "fieldtype": "Check",
+   "idx": 80,
+   "label": "Voice notes"
+  },
+  {
+   "default": "1",
+   "fieldname": "allow_attachments",
+   "fieldtype": "Check",
+   "idx": 81,
+   "label": "Photos, videos and files"
+  },
+  {
+   "default": "1",
+   "fieldname": "allow_documents",
+   "fieldtype": "Check",
+   "idx": 82,
+   "label": "Share Fibersoft ERP documents"
+  },
+  {
+   "default": "1",
+   "fieldname": "allow_polls",
+   "fieldtype": "Check",
+   "idx": 83,
+   "label": "Polls"
+  },
+  {
+   "default": "1",
+   "fieldname": "allow_disappearing",
+   "fieldtype": "Check",
+   "idx": 84,
+   "label": "Disappearing messages"
+  },
+  {
+   "default": "1",
+   "fieldname": "allow_scheduled",
+   "fieldtype": "Check",
+   "idx": 85,
+   "label": "Scheduled messages"
+  },
+  {
+   "default": "1",
+   "fieldname": "allow_reminders",
+   "fieldtype": "Check",
+   "idx": 86,
+   "label": "Message reminders"
+  },
+  {
+   "default": "1",
+   "fieldname": "allow_tasks",
+   "fieldtype": "Check",
+   "idx": 87,
+   "label": "Turn messages into tasks"
+  },
+  {
+   "default": "1",
+   "fieldname": "allow_export",
+   "fieldtype": "Check",
+   "idx": 88,
+   "label": "Export chat"
+  },
+  {
+   "default": "1",
+   "fieldname": "allow_broadcast",
+   "fieldtype": "Check",
+   "idx": 89,
+   "label": "Broadcast messages"
+  },
+  {
+   "default": "1",
+   "description": "Notifies every member, even if they muted the group.",
+   "fieldname": "allow_mention_all",
+   "fieldtype": "Check",
+   "idx": 90,
+   "label": "@all mentions in groups"
+  },
+  {
+   "default": "1",
+   "fieldname": "allow_custom_status",
+   "fieldtype": "Check",
+   "idx": 91,
+   "label": "Custom status (emoji + text)"
+  },
+  {
+   "default": "1",
+   "description": "Group admins can make a group public; everyone with FiberTalk can browse and join it",
+   "fieldname": "allow_channels",
+   "fieldtype": "Check",
+   "label": "Public channels",
+   "idx": 92
+  },
+  {
+   "default": "1",
+   "description": "A Discuss button on every form opens a chat linked to that record",
+   "fieldname": "allow_doc_chat",
+   "fieldtype": "Check",
+   "label": "Document discussions",
+   "idx": 93
+  },
+  {
+   "default": "Owner and assigned users",
+   "depends_on": "allow_doc_chat",
+   "fieldname": "doc_chat_members",
+   "fieldtype": "Select",
+   "label": "Add to a new document discussion",
+   "options": "Owner and assigned users\nDocument owner\nOnly the person who starts it",
+   "idx": 94
+  },
+  {
+   "fieldname": "cb2",
+   "fieldtype": "Column Break",
+   "idx": 95
+  },
+  {
+   "default": "15",
+   "description": "0 = no editing",
+   "fieldname": "edit_minutes",
+   "fieldtype": "Int",
+   "idx": 96,
+   "label": "Edit window (minutes)"
+  },
+  {
+   "default": "60",
+   "description": "0 = any time",
+   "fieldname": "delete_minutes",
+   "fieldtype": "Int",
+   "idx": 97,
+   "label": "Delete for everyone window (minutes)"
+  },
+  {
+   "default": "25",
+   "fieldname": "max_file_mb",
+   "fieldtype": "Int",
+   "idx": 98,
+   "label": "Max file size (MB)"
+  },
+  {
+   "default": "256",
+   "fieldname": "max_group_members",
+   "fieldtype": "Int",
+   "idx": 99,
+   "label": "Max group members"
+  },
+  {
+   "default": "exe\nbat\ncmd\nmsi\nsh\nps1\njs\nvbs\njar",
+   "fieldname": "blocked_extensions",
+   "fieldtype": "Small Text",
+   "idx": 100,
+   "label": "Blocked file types"
+  },
+  {
+   "fieldname": "t_data",
+   "fieldtype": "Tab Break",
+   "idx": 101,
+   "label": "Data"
+  },
+  {
+   "default": "0",
+   "description": "0 = keep forever. Runs daily.",
+   "fieldname": "retention_days",
+   "fieldtype": "Int",
+   "idx": 102,
+   "label": "Delete messages older than (days)"
+  }
+ ],
+ "issingle": 1,
+ "links": [],
+ "modified": "2026-12-12 13:21:47.000000",
+ "modified_by": "Administrator",
+ "module": "FiberTalk",
+ "name": "FiberTalk Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "export": 1,
+   "print": 0,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 0,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}
