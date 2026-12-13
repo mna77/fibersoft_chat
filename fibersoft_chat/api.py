@@ -1004,7 +1004,7 @@ def starred(room=None):
 
 # ---------- profile ----------
 STATUSES = ("Available", "Busy", "Away", "In a meeting", "On leave")
-THEME_KEYS = ("", "pearl", "snow", "sand", "mint", "lavender", "sky", "graphite", "midnight", "ocean", "auto")
+THEME_KEYS = ("", "neutral", "pearl", "snow", "sand", "mint", "lavender", "sky", "graphite", "midnight", "ocean", "auto")
 SIZE_KEYS = ("", "xs", "s", "m", "l", "xl")
 FONT_KEYS = ("", "Inter", "Plus Jakarta Sans", "Manrope", "DM Sans", "Poppins", "Nunito", "Roboto", "Outfit")
 BUBBLE_KEYS = ("", "modern", "solid", "soft", "classic")
